@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+
+      background-image: url('https://i.postimg.cc/jdfMpH4c/Free-Monthly-Digital-Wallpapers-Simplified-by-Emily-Ley.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container, .result {
+      text-align: center;
+      background: rgba(255,255,255,0.85);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      width: 280px;
+    }
+
+    img {
+      width: 150px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .result img {
+      width: 200px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      width: 100px;
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HALAMAN AWAL -->
+<div class="container" id="page1">
+  <img src="https://i.postimg.cc/QCyk7PbJ/1.jpg">
+  <h2>Do you love me? 💖</h2>
+
+  <div class="btn-group">
+    <button onclick="yesClick()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div class="result hidden" id="page2">
+  <img src="https://i.postimg.cc/d3xmCXB9/2-GIF.gif">
+  <h1>I knew it 😘💖</h1>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveButton() {
+    const container = document.getElementById("page1");
+
+    noBtn.style.position = "absolute";
+
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveButton();
+  });
+
+  function yesClick() {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
